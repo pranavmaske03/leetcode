@@ -11,15 +11,32 @@
  */
 class Solution {
 public:
-    unordered_set<int> st;
-    bool findTarget(TreeNode* root, int k) {
-        if(root == nullptr)
-            return false;
-        
-        if(st.find(k - root->val) != st.end())
-            return true;
+    vector<int> arr;
 
-        st.insert(root->val);
-        return findTarget(root->left, k) || findTarget(root->right, k);
+    void Inorder(TreeNode* root) {
+        if(root == nullptr)
+            return;    
+        Inorder(root->left);
+        arr.push_back(root->val);
+        Inorder(root->right);
+    }
+
+    bool findTarget(TreeNode* root, int k) {
+        Inorder(root);
+
+        int left = 0, right = arr.size() - 1;
+
+        while(left < right) {
+            if(arr[left] + arr[right] ==  k) {
+                return true;
+            }
+
+            if(arr[left] + arr[right] < k) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+        return false;
     }
 };
