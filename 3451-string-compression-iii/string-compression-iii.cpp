@@ -4,6 +4,7 @@ public:
         int n = word.length();
         int i = 0;
         string res = "";
+        res.reserve(word.size() * 2);
 
         while(i < n) {
             char ch = word[i];
