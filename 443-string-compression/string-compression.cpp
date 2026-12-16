@@ -2,26 +2,23 @@ class Solution {
 public:
     int compress(vector<char>& chars) {
         int n = chars.size();
-        int idx = 0;
+        int idx = 0, i = 0;
 
-        for(int i = 0; i < n; i++) {
-            int count = 1;
-            int j = i + 1;
+        while(i < n) {
+            char ch = chars[i];
+            int count = 0;
 
-            while(j < n && chars[j] == chars[j - 1]) {
-                count++, j++;
+            while(i < n && chars[i] == ch) {
+                count++, i++;
             }
+            chars[idx++] = ch;
 
-            if(count == 1) {
-                chars[idx++] = chars[i];
-            } else {
-                chars[idx++] = chars[i];
+            if(count > 1) {
                 string str = to_string(count);
                 for(auto& ch : str) {
                     chars[idx++] = ch;
                 }
             }
-            i = j - 1;
         }
         return idx;
     }
