@@ -3,7 +3,8 @@ public:
     string Compress(string& s) {
         int n = s.length();
         int i = 0;
-        string res = "";
+        string res;
+        res.reserve(n * 2);
 
         while(i < n) {
             char ch = s[i];
