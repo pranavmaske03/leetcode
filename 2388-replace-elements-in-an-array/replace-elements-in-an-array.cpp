@@ -1,20 +1,20 @@
 class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
-        unordered_map<int,int> mp;
+        int pos[1000001];        
         int n = nums.size();
 
         for(int i = 0; i < n; i++) {
-            mp[nums[i]] = i;
+            pos[nums[i]] = i;
         }
 
         for(auto ops : operations) {
             int val = ops[0];
             int num = ops[1];
 
-            int idx = mp[val];
+            int idx = pos[val];
             nums[idx] = num;
-            mp[num] = idx;
+            pos[num] = idx;
         }
         return nums;
     }
