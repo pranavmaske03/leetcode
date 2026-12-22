@@ -7,17 +7,21 @@ public:
         for(char& ch : s) {
             freq[ch - 'a']++;
         }
+
         sort(freq.begin(), freq.end());
+        int distinct = 0;
+        int res = 0;
 
-        int start = 0;
-        while(freq[start] == 0) {
-            start++;
+        for(int& f :  freq) {
+            if(f > 0) distinct++;   
         }
 
-        int deletions = 0;
-        for(int i = start; i < 26 - k; i++) {
-            deletions += freq[i];
+        for(int i = 0; i < 26 && distinct > k; i++) {
+            if(freq[i] > 0) {
+                res += freq[i]; 
+                distinct--;
+            }
         }
-        return deletions;
+        return res;
     }
 };
